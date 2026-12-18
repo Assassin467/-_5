@@ -16,12 +16,42 @@ namespace Presenter.ViewModels
         private string _heightText;
         private string _ageText;
 
-        public override ViewKind ViewKind { get { return Shared.ViewKind.Profile; } }
-        public ProfileDto Profile { get { return _profile; } private set { SetProperty(ref _profile, value); } }
-        public string StatusMessage { get { return _statusMessage; } set { SetProperty(ref _statusMessage, value); } }
-        public string WeightText { get { return _weightText; } set { if (SetProperty(ref _weightText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
-        public string HeightText { get { return _heightText; } set { if (SetProperty(ref _heightText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
-        public string AgeText { get { return _ageText; } set { if (SetProperty(ref _ageText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
+        public override ViewKind ViewKind
+        {
+            get { return Shared.ViewKind.Profile; }
+        }
+        public ProfileDto Profile
+        {
+            get { return _profile; }
+            private set { SetProperty(ref _profile, value);}
+        }
+        public string StatusMessage
+        {
+            get { return _statusMessage; }
+            set { SetProperty(ref _statusMessage, value);
+            }
+        }
+        public string WeightText
+        {
+            get { return _weightText; }
+            set { if (SetProperty(ref _weightText, value))
+                    SaveCommand.RaiseCanExecuteChanged();
+            }
+        }
+        public string HeightText
+        {
+            get { return _heightText; }
+            set { if (SetProperty(ref _heightText, value))
+                    SaveCommand.RaiseCanExecuteChanged();
+            }
+        }
+        public string AgeText
+        {
+            get { return _ageText; }
+            set { if (SetProperty(ref _ageText, value))
+                    SaveCommand.RaiseCanExecuteChanged();
+            }
+        }
         public ChoiceItem[] ActivityLevels { get; private set; }
         public ChoiceItem[] Goals { get; private set; }
         public RelayCommand SaveCommand { get; private set; }

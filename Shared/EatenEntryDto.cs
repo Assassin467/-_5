@@ -13,9 +13,17 @@ namespace Shared
         /// <summary>Получает идентификатор продукта.</summary>
         public int ProductId { get; private set; }
         /// <summary>Получает или задаёт название продукта для отображения.</summary>
-        public string ProductName { get { return _productName; } set { SetProperty(ref _productName, value); } }
+        public string ProductName
+        {
+            get { return _productName; }
+            set { SetProperty(ref _productName, value); }
+        }
         /// <summary>Получает или задаёт массу съеденного продукта в граммах.</summary>
-        public double WeightGrams { get { return _weightGrams; } set { SetProperty(ref _weightGrams, value); } }
+        public double WeightGrams
+        {
+            get { return _weightGrams; }
+            set { SetProperty(ref _weightGrams, value); }
+        }
 
         /// <summary>Создаёт DTO записи о съеденном продукте.</summary>
         public EatenEntryDto(int id, int productId, string productName, double weightGrams)

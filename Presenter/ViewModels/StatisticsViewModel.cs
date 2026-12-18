@@ -13,9 +13,20 @@ namespace Presenter.ViewModels
         private StatisticsDto _statistics;
         private BindingList<EatenGroupDto> _groups;
 
-        public override ViewKind ViewKind { get { return Shared.ViewKind.Statistics; } }
-        public StatisticsDto Statistics { get { return _statistics; } private set { SetProperty(ref _statistics, value); } }
-        public BindingList<EatenGroupDto> Groups { get { return _groups; } private set { SetProperty(ref _groups, value); } }
+        public override ViewKind ViewKind
+        {
+            get { return Shared.ViewKind.Statistics; }
+        }
+        public StatisticsDto Statistics
+        {
+            get { return _statistics; }
+            private set { SetProperty(ref _statistics, value); }
+        }
+        public BindingList<EatenGroupDto> Groups
+        {
+            get { return _groups; }
+            private set { SetProperty(ref _groups, value); }
+        }
         public RelayCommand CloseCommand { get; private set; }
 
         public StatisticsViewModel(IModel model)

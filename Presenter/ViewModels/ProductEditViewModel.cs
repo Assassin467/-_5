@@ -18,15 +18,55 @@ namespace Presenter.ViewModels
         private string _caloriesText;
         private bool _isNew;
 
-        public override ViewKind ViewKind { get { return Shared.ViewKind.ProductEditor; } }
-        public ProductDto Product { get { return _product; } private set { SetProperty(ref _product, value); } }
-        public bool IsNew { get { return _isNew; } private set { SetProperty(ref _isNew, value); OnPropertyChanged(nameof(WindowTitle)); } }
-        public string WindowTitle { get { return IsNew ? "Добавление продукта" : "Редактирование продукта"; } }
-        public string StatusMessage { get { return _statusMessage; } set { SetProperty(ref _statusMessage, value); } }
-        public string ProteinsText { get { return _proteinsText; } set { if (SetProperty(ref _proteinsText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
-        public string FatsText { get { return _fatsText; } set { if (SetProperty(ref _fatsText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
-        public string CarbsText { get { return _carbsText; } set { if (SetProperty(ref _carbsText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
-        public string CaloriesText { get { return _caloriesText; } set { if (SetProperty(ref _caloriesText, value)) SaveCommand.RaiseCanExecuteChanged(); } }
+        public override ViewKind ViewKind 
+        {
+            get { return ViewKind.ProductEditor; } 
+        }
+        public ProductDto Product
+        {
+            get { return _product; }
+            private set { SetProperty(ref _product, value); }
+        }
+        public bool IsNew
+        {
+            get { return _isNew; }
+            private set { SetProperty(ref _isNew, value);
+                OnPropertyChanged(nameof(WindowTitle));
+            } 
+        }
+        public string WindowTitle
+        {
+            get { return IsNew ? "Добавление продукта" : "Редактирование продукта"; }
+        }
+        public string StatusMessage
+        {
+            get { return _statusMessage; }
+            set { SetProperty(ref _statusMessage, value); }
+        }
+        public string ProteinsText
+        {
+            get { return _proteinsText; }
+            set { if (SetProperty(ref _proteinsText, value))
+                    SaveCommand.RaiseCanExecuteChanged(); }
+        }
+        public string FatsText
+        {
+            get { return _fatsText; }
+            set { if (SetProperty(ref _fatsText, value))
+                    SaveCommand.RaiseCanExecuteChanged(); }
+        }
+        public string CarbsText
+        {
+            get { return _carbsText; }
+            set { if (SetProperty(ref _carbsText, value))
+                    SaveCommand.RaiseCanExecuteChanged(); }
+        }
+        public string CaloriesText 
+        {
+            get { return _caloriesText; }
+            set { if (SetProperty(ref _caloriesText, value))
+                    SaveCommand.RaiseCanExecuteChanged(); }
+        }
         public RelayCommand SaveCommand { get; private set; }
         public RelayCommand CancelCommand { get; private set; }
 
