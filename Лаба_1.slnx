@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="CaloriesMod/Model.csproj" Id="a5637879-70a4-4c0b-8d18-fbbb6e61c279" />
+  <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="c775f7be-9f14-4fa0-b918-0e443ef6fb8e" />
+  <Project Path="Presenter/Presenter.csproj" Id="459ae090-5cd3-4f7c-b0ee-704abf46e2ba" />
+  <Project Path="Shared/Shared.csproj" Id="60b37437-4b75-43b1-bf21-19d1a4f09db2" />
+  <Project Path="WinFormsView/WinFormsView.csproj" Id="ca14cc21-9786-41fb-a565-4d8c9eea07e1" />
+  <Project Path="WpfView/WpfView.csproj" Id="ac3f7e5d-2aa3-4e08-a8bb-2bf8b5083d19" />
+  <Project Path="Лаба_1/ConsoleUi.csproj" Id="a5f761a8-5480-4109-b965-90ab7ce3a35b" />
+</Solution>
