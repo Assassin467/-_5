@@ -31,7 +31,6 @@ namespace Presenter.ViewModels
                 profileViewModel.Initialize();
                 PublishReady(profileViewModel);
 
-                // ShowDialog в ViewManager возвращает управление только после закрытия окна профиля.
                 if (_model.GetProfileData() == null)
                     return;
             }

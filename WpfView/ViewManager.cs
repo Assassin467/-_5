@@ -29,7 +29,6 @@ namespace WpfView
             _viewModelManager.ViewModelReady += OnViewModelReady;
             _viewModelManager.Start();
 
-            // При отмене первичного создания профиля главное окно не создаётся.
             if (!_mainViewStarted)
                 _application.Shutdown();
         }
@@ -55,8 +54,6 @@ namespace WpfView
                 if (_application.MainWindow != null && !ReferenceEquals(_application.MainWindow, view))
                     view.Owner = _application.MainWindow;
 
-                // Статистика остаётся открытой, пока пользователь работает с главным окном.
-                // Это позволяет наглядно проверить обновление через DataChanged.
                 if (e.ViewModel.ViewKind == ViewKind.Statistics)
                     view.Show();
                 else

@@ -82,8 +82,8 @@ namespace Presenter.ViewModels
             AddEatenCommand = new RelayCommand(AddEaten, CanAddEaten);
             RemoveEatenCommand = new RelayCommand(RemoveSelectedEaten, () => SelectedEatenEntry != null);
             ResetDayCommand = new RelayCommand(ResetDay, () => EatenEntries.Count > 0);
-            OpenProfileCommand = new RelayCommand(() => RequestNavigation(Shared.ViewKind.Profile));
-            OpenStatisticsCommand = new RelayCommand(() => RequestNavigation(Shared.ViewKind.Statistics));
+            OpenProfileCommand = new RelayCommand(() => RequestNavigation(ViewKind.Profile));
+            OpenStatisticsCommand = new RelayCommand(() => RequestNavigation(ViewKind.Statistics));
         }
 
         /// <summary>Загружает начальные данные и начинает отслеживать изменения модели.</summary>
@@ -141,12 +141,12 @@ namespace Presenter.ViewModels
 
         private void RequestAddProduct()
         {
-            RequestNavigation(Shared.ViewKind.ProductEditor);
+            RequestNavigation(ViewKind.ProductEditor);
         }
 
         private void RequestEditProduct()
         {
-            RequestNavigation(Shared.ViewKind.ProductEditor, SelectedProduct);
+            RequestNavigation(ViewKind.ProductEditor, SelectedProduct);
         }
 
         private void DeleteSelectedProduct()
